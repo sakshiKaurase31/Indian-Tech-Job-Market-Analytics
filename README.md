@@ -1,6 +1,6 @@
 📊 Indian Tech & Data Job Market Analytics (2026)
 
-Power BI Dashboard(dashboard_preview.png)
+![Power BI Dashboard](dashboard_preview.png)
 
 📌 Project Overview
 An end-to-end Data Analytics portfolio project analyzing **23,000+ Indian tech and data job postings** using **Python, MySQL, and Power BI** to uncover hiring demand, compensation benchmarks, and top technical skills.
