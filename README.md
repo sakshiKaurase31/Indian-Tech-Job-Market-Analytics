@@ -24,6 +24,6 @@ An end-to-end Data Analytics portfolio project analyzing **23,000+ Indian tech a
 - **Hiring Hubs & Work Mode:** **Mumbai, Bangalore, Chennai, Pune, and Noida** drive maximum openings, while **On-site (80.67%)** leads over **Hybrid (9.86%)** and **Remote (9.47%)**.
 
 🛠️ Tech Stack
-- **Python:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `sqlalchemy`
+- **Python:** `pandas`, `numpy`, `matplotlib`, `seaborn``
 - **Database:** MySQL Workbench
 - **Visualization:** Microsoft Power BI (DAX, Data Modeling)
