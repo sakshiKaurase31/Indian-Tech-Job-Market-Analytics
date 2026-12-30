@@ -1,0 +1,7 @@
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+.vscode/
+.ipynb_checkpoints/
+__pycache__/
+.env
+*.tmp
