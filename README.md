@@ -11,11 +11,14 @@ An end-to-end **Data Analytics & Power BI** project built from a **fresher's per
 
 ## Dashboard Previews
 
-### Page 1 — Market Overview
+### Page 1: Market Overview
 ![Market Overview Dashboard](Dashboard_preview1.png)
 
-### Page 2 — Fresher Insights Playbook *(0 Yrs & Internships Only)*
+### Page 2: Fresher Insights Playbook *(0 Yrs & Internships Only)*
 ![Fresher Insights Dashboard](Dashboard_preview2.png)
+
+**Live interactive demo:** `https://sakshiKaurase31.github.io/Indian-Tech-Job-Market-Analytics/` *(GitHub Pages, served from `/docs`)*  
+**1-click proof:** [03_sql_analysis.sql](03_sql_analysis.sql) | [dax_measures.md](dax_measures.md) | [Fresher_Job_Market_Analytics.pbix](Fresher_Job_Market_Analytics.pbix)
 
 ---
 
@@ -49,14 +52,14 @@ An end-to-end **Data Analytics & Power BI** project built from a **fresher's per
 
 ## Tech Stack & Pipeline
 
-1. **Data Cleaning (`01_data_cleaning.ipynb` — Python, Pandas, Regex)**
+1. **Data Cleaning (`01_data_cleaning.ipynb`, Python, Pandas, Regex)**
    - Deduplicated by `job_url` (removed `2,078` multi-city duplicates)
    - Fixed salary parsing (`/month` × 12, mixed ranges like `50,000-15 Lacs PA` and `70 Lacs-1 Cr PA`, `Unpaid` tier, outlier exclusion)
    - Fixed internship durations (`6 months duration` → `Internship`), date-corrupted strings (`13 Jun` → `Unspecified`), and `10–15 Yrs` min-year clamping; added `exp_sort_order` for logical Power BI sorting
    - Built a **2-column star-schema skills bridge table** (`cleaned_job_skills.csv`: `job_id`, `skill`), shrinking file size by **91%** (`29.25 MB` → **`2.57 MB`**) and preventing double-counting
-2. **EDA & Visualization (`02_eda_visualization.ipynb` — Matplotlib, Seaborn)**
+2. **EDA & Visualization (`02_eda_visualization.ipynb`, Matplotlib, Seaborn)**
    - Regenerated clean visuals aligned to the star-schema tables with zero deprecation warnings
-3. **SQL Analysis (`03_sql_analysis.sql` — MySQL 8+)**
+3. **SQL Analysis (`03_sql_analysis.sql`, MySQL 8+)**
    - 10 analytical queries including star-schema `JOIN`s, fresher share %, paid vs. unpaid breakdown, work-mode comparison, and window functions (`DENSE_RANK()`)
 4. **Power BI Dashboard (`Fresher_Job_Market_Analytics.pbix`)**
    - 2 interactive pages (`Market Overview` + `Fresher Insights`) with dedicated `_Measures` DAX table, logical experience sorting, cross-filtering slicers, and `TopN` charts
@@ -88,7 +91,7 @@ Job_Market_Analytics/
 
 ## Data Limitations (Disclosed Transparently)
 - **Salary disclosure:** Only **~10.5%** of overall postings (`13.0%` of fresher postings) disclose paid salary on Naukri.com. Sample sizes (`n`) are shown alongside salary benchmarks, and **median** is prioritized over mean due to right-skew.
-- **Hyderabad sampling:** `scraped_city` contained only **74 direct Hyderabad scrapes** compared to `1,388–3,623` for other major metros, so Hyderabad appears lower than its true market share.
+- **Hyderabad sampling:** `scraped_city` contained only **70 direct Hyderabad scrapes in the cleaned dataset (80 in raw)** compared to `1,388 to 3,623` for other major metros, so Hyderabad appears lower than its true market share.
 - **Scrape timestamp:** Source `scraped_at` reads `2025-06-10`, while most `job_url` suffixes carry `2026` dates.
 
 ---

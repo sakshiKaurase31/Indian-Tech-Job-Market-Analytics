@@ -22,7 +22,7 @@ GROUP BY clean_role
 ORDER BY total_jobs DESC;
 
 -- 2. Actual Top 7 Hiring Cities (overall) & Average Disclosed Salary
---    Note: Hyderabad is under-sampled in source scraped_city (74 direct scrapes).
+--    Note: Hyderabad is under-sampled in source scraped_city (70 cleaned / 80 raw direct scrapes).
 SELECT
     clean_city,
     COUNT(*) AS job_count,

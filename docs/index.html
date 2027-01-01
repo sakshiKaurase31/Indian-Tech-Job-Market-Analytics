@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Tech Job Market: Fresher Entry Trends (2026)</title>
+  <meta name="description" content="Interactive case study of 21,123 unique Indian tech and data job postings, focused on fresher openings, salaries, work modes, and skill demand." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#0F6E66" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Fresher Job Market 2026</a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#explorer">Explorer</a>
+        <a href="#dashboards">Dashboards</a>
+        <a href="#charts">Charts</a>
+        <a href="#proof">SQL &amp; DAX</a>
+        <a href="#caveats">Caveats</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-ghost theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          Dark
+        </button>
+        <button type="button" class="btn-ghost menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav container" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#explorer">Explorer</a>
+      <a href="#dashboards">Dashboards</a>
+      <a href="#charts">Charts</a>
+      <a href="#proof">SQL &amp; DAX</a>
+      <a href="#caveats">Caveats</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: Asymmetric Editorial Lead + Real Product Screenshot -->
+    <section class="hero container" id="top">
+      <div class="hero-copy">
+        <h1>Indian tech and data job trends for freshers (2026)</h1>
+        <p class="hero-lead">
+          Analysis of 21,123 unique Naukri.com postings after removing 2,078 duplicate URLs, fixing monthly and mixed-unit salary parsing, and normalizing skills into a two-column star schema. Built to answer what a fresher can actually target first.
+        </p>
+
+        <div class="hero-facts" aria-label="Headline figures">
+          <div class="fact">
+            <span class="fact-value">21,123</span>
+            <span class="fact-label">unique postings (from 23,201 raw)</span>
+          </div>
+          <div class="fact">
+            <span class="fact-value">7.55%</span>
+            <span class="fact-label">fresher-friendly (1,595 roles)</span>
+          </div>
+          <div class="fact">
+            <span class="fact-value">3.00 LPA</span>
+            <span class="fact-label">fresher paid median (n=208)</span>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn-primary" href="#explorer">Open interactive explorer</a>
+          <a class="btn-secondary" href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics" target="_blank" rel="noopener noreferrer">View GitHub repository</a>
+        </div>
+      </div>
+
+      <figure class="hero-media">
+        <button type="button" class="img-zoom-btn" data-zoom-src="assets/Dashboard_preview2.png" data-zoom-alt="Power BI Page 2: Fresher Insights Playbook showing 1,595 fresher openings, 3.00 LPA median salary, 17.0% unpaid share, 88.0% on-site requirement, and top skills, cities, and employers." data-zoom-caption="Power BI Page 2: Fresher Insights Playbook (filtered to 0 Yrs and Internships only)">
+          <img src="assets/Dashboard_preview2.png" width="1449" height="807" fetchpriority="high" alt="Power BI Fresher Insights dashboard page showing 1,595 fresher openings, 3.00 LPA median paid salary, 17.0% unpaid share, and top fresher skills, cities, and employers." />
+        </button>
+        <figcaption>Power BI Page 2 (Fresher Insights). Select image to view full size.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 2: Interactive Data Explorer -->
+    <section class="section container" id="explorer" aria-labelledby="explorer-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="explorer-heading">Interactive market explorer</h2>
+          <p class="section-desc">Filter pre-aggregated outputs computed from <code>cleaned_jobs_master.csv</code> and <code>cleaned_job_skills.csv</code>. Switch between fresher-only roles and the full market.</p>
+        </div>
+      </div>
+
+      <div class="controls" role="region" aria-label="Explorer filters">
+        <div class="segmented" role="group" aria-label="Candidate scope">
+          <button type="button" class="seg-btn" id="view-fresher" aria-pressed="true">Fresher only (0 Yrs / Intern)</button>
+          <button type="button" class="seg-btn" id="view-all" aria-pressed="false">Full market (21,123)</button>
+        </div>
+
+        <div class="select-wrap">
+          <label for="role-select">Role category</label>
+          <select id="role-select"></select>
+        </div>
+
+        <button type="button" class="btn-secondary" id="reset-filters">Reset filters</button>
+      </div>
+
+      <div id="explorer-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <div id="explorer-content">
+        <div class="metrics-strip" id="kpi-strip" aria-label="Filtered metrics"></div>
+
+        <div class="explorer-grid">
+          <div class="panel">
+            <h3 id="skills-title">Top 10 skills requested</h3>
+            <p class="panel-note" id="skills-note">Unique job postings mentioning each skill</p>
+            <div class="bar-list" id="skills-bars"></div>
+          </div>
+
+          <div class="panel">
+            <h3 id="cities-title">Top 7 hiring cities</h3>
+            <p class="panel-note">Direct Hyderabad scrapes are under-sampled (70 cleaned / 80 raw)</p>
+            <div class="bar-list" id="cities-bars"></div>
+          </div>
+        </div>
+
+        <div class="explorer-grid">
+          <div class="panel">
+            <h3 id="workmode-title">Work mode and salary disclosure</h3>
+            <p class="panel-note" id="pay-note">Exact breakdown for the active filter</p>
+            <div class="split-list" id="workmode-panel"></div>
+          </div>
+
+          <div class="panel">
+            <h3 id="right-panel-title">Top hiring companies</h3>
+            <p class="panel-note" id="right-panel-note">Distinct postings in active selection</p>
+            <div class="bar-list" id="companies-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Role Comparison Table -->
+      <div class="table-block">
+        <h3>Role comparison: fresher access vs. disclosed pay</h3>
+        <p class="panel-note">Select any row to filter the explorer above. Sample sizes (n) sit next to each median so small slices are transparent.</p>
+        <div class="table-scroll" role="region" aria-label="Scrollable role comparison table" tabindex="0">
+          <table id="role-table">
+            <thead>
+              <tr>
+                <th scope="col">Role category</th>
+                <th scope="col" class="num">Total jobs</th>
+                <th scope="col" class="num">Fresher jobs</th>
+                <th scope="col" class="num">Fresher share</th>
+                <th scope="col" class="num">Fresher median (LPA)</th>
+                <th scope="col" class="num">Full-market median (LPA)</th>
+              </tr>
+            </thead>
+            <tbody id="role-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Power BI Dashboard Walkthrough -->
+    <section class="section container" id="dashboards" aria-labelledby="dashboards-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="dashboards-heading">Power BI dashboard pages</h2>
+          <p class="section-desc">Static <code>.pbix</code> files cannot render inside GitHub Pages without a paid embed license. Below are both pages exported from <code>Fresher_Job_Market_Analytics.pbix</code>.</p>
+        </div>
+        <a class="text-link" href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics/blob/main/Fresher_Job_Market_Analytics.pbix" target="_blank" rel="noopener noreferrer">Download .pbix on GitHub</a>
+      </div>
+
+      <div class="shot-grid">
+        <figure class="shot-card">
+          <button type="button" class="img-zoom-btn" data-zoom-src="assets/Dashboard_preview1.png" data-zoom-alt="Power BI Page 1: Market Overview showing 21,123 unique jobs, 7.55% fresher share, 13.50 LPA median salary, 15.06 LPA mean salary, 6,944 companies, logical experience barrier, role counts, skills, cities, and work modes." data-zoom-caption="Page 1 (Market Overview): shows where hiring sits across experience tiers, roles, cities, and work modes.">
+            <img src="assets/Dashboard_preview1.png" width="1438" height="813" loading="lazy" alt="Power BI Page 1 Market Overview dashboard with 21,123 unique jobs, experience entry barrier, role openings, top skills, top cities, and work mode chart." />
+          </button>
+          <figcaption>
+            <strong>Page 1: Market Overview.</strong> Shows where total demand sits: 42.2% of listings ask for 3 to 5 years of experience, and the mean salary (15.06 LPA) sits above the median (13.50 LPA) because senior roles skew the average upward.
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <button type="button" class="img-zoom-btn" data-zoom-src="assets/Dashboard_preview2.png" data-zoom-alt="Power BI Page 2: Fresher Insights Playbook filtered to 0 Yrs and Internships only." data-zoom-caption="Page 2 (Fresher Insights): compares paid vs unpaid postings, work mode requirements, role demand, fresher skills, and employers.">
+            <img src="assets/Dashboard_preview2.png" width="1449" height="807" loading="lazy" alt="Power BI Page 2 Fresher Insights dashboard filtered to 0-year and internship postings only." />
+          </button>
+          <figcaption>
+            <strong>Page 2: Fresher Insights Playbook.</strong> Locked to 0-year and internship postings (1,595 roles): 17.0% are unpaid, 88.0% are on-site, and Data Analyst / BI freshers see Power BI, SQL, Excel, and Python as the core stack.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 4: Python EDA Charts -->
+    <section class="section container" id="charts" aria-labelledby="charts-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="charts-heading">Python EDA outputs</h2>
+          <p class="section-desc">Generated by <code>02_eda_visualization.ipynb</code> directly from the cleaned star-schema CSVs.</p>
+        </div>
+        <a class="text-link" href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics/blob/main/02_eda_visualization.ipynb" target="_blank" rel="noopener noreferrer">Open notebook on GitHub</a>
+      </div>
+
+      <figure class="chart-wide">
+        <button type="button" class="img-zoom-btn" data-zoom-src="assets/chart3_top_cities.png" data-zoom-alt="Grouped bar chart comparing all jobs versus fresher openings in the top 7 hiring cities: Mumbai, Bangalore, Noida, Pune, Gurgaon, Chennai, and Remote." data-zoom-caption="Top 7 hiring cities comparing total openings with fresher-friendly openings (0 Yrs / Intern).">
+          <img src="assets/chart3_top_cities.png" width="3000" height="1500" loading="lazy" alt="Bar chart comparing total versus fresher job openings across Mumbai, Bangalore, Noida, Pune, Gurgaon, Chennai, and Remote." />
+        </button>
+        <figcaption><strong>Total vs. fresher openings in the top 7 cities.</strong> Bangalore ranks second in total volume (2,820) but has a lower fresher share (4.89%) than Mumbai (9.11%), Noida (9.11%), and Ahmedabad (11.53%, outside overall top 7).</figcaption>
+      </figure>
+
+      <div class="shot-grid chart-pair">
+        <figure class="shot-card">
+          <button type="button" class="img-zoom-btn" data-zoom-src="assets/chart1_top_skills.png" data-zoom-alt="Horizontal bar chart of the top 10 most demanded tech and data skills across all 21,123 unique postings." data-zoom-caption="Top 10 skills overall after normalizing acronyms, merging synonyms, and removing generic labels.">
+            <img src="assets/chart1_top_skills.png" width="3000" height="1500" loading="lazy" alt="Horizontal bar chart showing Python, Machine Learning, SQL, Artificial Intelligence, Automation, Project Management, Agile, Power BI, Data Modeling, and Data Quality." />
+          </button>
+          <figcaption><strong>Top 10 skills across all roles.</strong> Built from the deduplicated 2-column skills bridge table (140,551 rows, 0 duplicate pairs).</figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <button type="button" class="img-zoom-btn" data-zoom-src="assets/chart2_role_salary.png" data-zoom-alt="Horizontal bar chart showing median disclosed salary in LPA by role category." data-zoom-caption="Median disclosed salary (LPA) across all 7 cleaned role categories (n=2,208 disclosed postings).">
+            <img src="assets/chart2_role_salary.png" width="2850" height="1500" loading="lazy" alt="Horizontal bar chart of median disclosed salary by role, led by Data Scientist and Data Engineer, with Data Analyst / BI lowest overall." />
+          </button>
+          <figcaption><strong>Median disclosed salary by role.</strong> Data Scientist leads at 22.50 LPA overall; Data Analyst / BI sits at 6.50 LPA overall because it carries a higher share of entry-level postings.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 5: 1-Click SQL & DAX Proof -->
+    <section class="section container" id="proof" aria-labelledby="proof-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="proof-heading">SQL queries and DAX measures</h2>
+          <p class="section-desc">Real snippets from the repository, ready to inspect or copy without opening multiple folders.</p>
+        </div>
+      </div>
+
+      <div class="code-shell">
+        <div class="code-toolbar">
+          <div class="tablist" role="tablist" aria-label="Technical proof snippets" id="proof-tabs"></div>
+          <div class="code-actions">
+            <a class="text-link" id="proof-source-link" href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics/blob/main/03_sql_analysis.sql" target="_blank" rel="noopener noreferrer">Open full file</a>
+            <button type="button" class="btn-secondary copy-btn" id="copy-code-btn">Copy snippet</button>
+          </div>
+        </div>
+        <pre class="code-block" tabindex="0"><code id="proof-code"></code></pre>
+      </div>
+
+      <div class="direct-links" aria-label="Direct repository files">
+        <a href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics/blob/main/01_data_cleaning.ipynb" target="_blank" rel="noopener noreferrer">01_data_cleaning.ipynb</a>
+        <a href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics/blob/main/02_eda_visualization.ipynb" target="_blank" rel="noopener noreferrer">02_eda_visualization.ipynb</a>
+        <a href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics/blob/main/03_sql_analysis.sql" target="_blank" rel="noopener noreferrer">03_sql_analysis.sql</a>
+        <a href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics/blob/main/dax_measures.md" target="_blank" rel="noopener noreferrer">dax_measures.md</a>
+        <a href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics/blob/main/Fresher_Job_Market_Analytics.pbix" target="_blank" rel="noopener noreferrer">Fresher_Job_Market_Analytics.pbix</a>
+      </div>
+    </section>
+
+    <!-- Section 6: Data Caveats & Pipeline Decisions -->
+    <section class="section container caveats-section" id="caveats" aria-labelledby="caveats-heading">
+      <div class="caveats-grid">
+        <div>
+          <h2 id="caveats-heading">What the data cannot prove</h2>
+          <p class="section-desc">Limits verified directly against the raw and cleaned CSV files.</p>
+          <ul class="plain-list">
+            <li>Only 2,208 of 21,123 postings (10.45%) disclose a paid salary; among freshers it is 208 of 1,595 (13.04%). Salary medians are directional benchmarks, not market guarantees.</li>
+            <li>All 271 unpaid fresher postings are excluded from paid salary averages and medians so they do not pull compensation downward.</li>
+            <li>Direct Hyderabad scrapes are under-sampled (<code>scraped_city = 'Hyderabad'</code> has 70 cleaned rows, 80 raw, vs. 1,388 to 3,623 for other metros). Do not read the city chart as low Hyderabad demand.</li>
+            <li>The raw <code>scraped_at</code> field reads <code>2025-06-10</code>, whereas most Naukri URL suffixes carry <code>2026</code> dates.</li>
+            <li>Top fresher employers include training and edtech programs (such as Godigi Infotech, Cloud Counselage, and 360DigiTMG) alongside product and consulting firms (EY, Bajaj Finance, Barclays, Crisil, Paytm).</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Cleaning rules applied</h2>
+          <p class="section-desc">Summary of fixes documented in <code>01_data_cleaning.ipynb</code>.</p>
+          <ul class="plain-list">
+            <li>Deduplicated on <code>job_url</code> where present, removing 2,078 multi-city duplicate rows (23,201 raw to 21,123 unique postings).</li>
+            <li>Converted 40 monthly internship salaries to annual LPA (x12), repaired mixed-unit ranges (such as <code>50,000-15 Lacs PA</code> and <code>70 Lacs-1 Cr PA</code>), and excluded a <code>9.5 Cr</code> typo.</li>
+            <li>Separated internship duration text (<code>6 months duration</code>, <code>No fixed duration</code>) and date-corrupted strings (<code>13 Jun</code>) from full-time year ranges, and stopped clamping 11 to 15 years to 10.</li>
+            <li>Normalized skills into a 2-column bridge table (<code>job_id</code>, <code>skill</code>), removing 435 duplicates and shrinking file size from 29.25 MB to 2.57 MB.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Indian Tech &amp; Data Job Market: Fresher Trends (2026). Built by Sakshi Kaurase.</p>
+      <div class="footer-links">
+        <a href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+        <a href="https://github.com/sakshiKaurase31/Indian-Tech-Job-Market-Analytics/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native accessible image lightbox -->
+  <dialog id="zoom-dialog" class="zoom-dialog" aria-labelledby="zoom-caption">
+    <div class="zoom-head">
+      <p id="zoom-caption"></p>
+      <button type="button" class="btn-secondary" id="zoom-close">Close</button>
+    </div>
+    <img id="zoom-img" src="" alt="" />
+  </dialog>
+</body>
+</html>
